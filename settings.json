@@ -2,44 +2,44 @@
     "GLOBAL_CC_BANK": [
         {
             "cc": 46,
-            "channel": 1
+            "channel": 3
         },
         {
             "cc": 46,
-            "channel": 1
+            "channel": 4
         },
         {
             "cc": 46,
-            "channel": 1
+            "channel": 5
         },
         {
             "cc": 46,
-            "channel": 1
+            "channel": 6
         }
     ],
     "CC_BANKS_1": [
         [
             {
-                "cc": 0,
-                "channel": 1
+                "cc": 46,
+                "channel": 3
             },
             {
-                "cc": 5,
-                "channel": 1
+                "cc": 47,
+                "channel": 4
             },
             {
                 "cc": 6,
-                "channel": 1
+                "channel": 5
             },
             {
                 "cc": 7,
-                "channel": 1
+                "channel": 6
             }
         ],
         [
             {
                 "cc": 8,
-                "channel": 1
+                "channel": 2
             },
             {
                 "cc": 9,
