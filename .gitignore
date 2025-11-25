@@ -1,0 +1,33 @@
+# Backup files
+*.backup
+*.original
+*.new
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# CircuitPython
+*.mpy
+.Trashes
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+
+# Project specific
+settings.json.new
+
