@@ -72,7 +72,9 @@ class LightsManager:
             # Obtain the CC value (0-127)
             slider_cc_value = slider.cc_value if hasattr(slider, 'cc_value') else slider
 
-            last_sent_cc_value = midi_manager.get_last_cc_value_sent(slider.current_assigned_cc_number)
+            cc_number = slider.current_assigned_cc["cc"]
+            channel = slider.current_assigned_cc["channel"]
+            last_sent_cc_value = midi_manager.get_last_cc_value_sent(cc_number, channel)
             if abs(slider_cc_value - last_sent_cc_value) > 4:
                 cc_value = last_sent_cc_value
             else:

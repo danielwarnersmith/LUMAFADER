@@ -165,9 +165,15 @@ class MidiController:
         """
         for slider in self.sliders:
             if slider.cc_value_changed:
-                cc_numbers = [slider.current_assigned_cc_number] + slider.additional_assigned_cc_numbers
+                # Build list of (cc, channel) tuples
+                cc_channel_list = [(slider.current_assigned_cc["cc"], slider.current_assigned_cc["channel"])]
+                
+                # Add additional CC assignments
+                for cc_item in slider.additional_assigned_ccs:
+                    cc_channel_list.append((cc_item["cc"], cc_item["channel"]))
+                
                 if self.should_send_cc(slider):
-                    midi_manager.send_cc(cc_numbers, slider.cc_value)
+                    midi_manager.send_cc(cc_channel_list, slider.cc_value)
                     slider.cc_value_changed = False
 
     def should_send_cc(self, slider):
@@ -183,8 +189,9 @@ class MidiController:
         Returns:
             bool: True if a CC message should be sent, False otherwise
         """
-        cc_number = slider.current_assigned_cc_number
-        last_cc_sent = midi_manager.get_last_cc_value_sent(cc_number)
+        cc_number = slider.current_assigned_cc["cc"]
+        channel = slider.current_assigned_cc["channel"]
+        last_cc_sent = midi_manager.get_last_cc_value_sent(cc_number, channel)
         cc_value = slider.cc_value
 
         # Jump Mode always allows sending values immediately
@@ -270,30 +277,32 @@ class MidiController:
         Updates each slider's CC assignments based on the current active bank.
         
         This method:
-        1. Assigns the primary CC number from the current bank
-        2. Adds any additional CC numbers from simultaneously held buttons
+        1. Assigns the primary CC/channel dict from the current bank
+        2. Adds any additional CC/channel dicts from simultaneously held buttons
         3. Resets pickup-mode tracking values to ensure smooth transitions
         """
         current_cc_bank = self.get_current_cc_bank()
 
         for idx, slider in enumerate(self.sliders):
-            # Step 1: Assign primary CC number
+            # Step 1: Assign primary CC/channel dict
             if self.current_bank_idx == -1:
                 # Global bank
-                slider.current_assigned_cc_number = cfg.GLOBAL_CC_BANK[idx]
-                slider.additional_assigned_cc_numbers = []
+                slider.current_assigned_cc = cfg.GLOBAL_CC_BANK[idx]
+                slider.additional_assigned_ccs = []
             else:
                 # Bank from current group
-                slider.current_assigned_cc_number = current_cc_bank[idx]
+                slider.current_assigned_cc = current_cc_bank[idx]
                 
                 # Step 2: Add any secondary CC assignments from additional held buttons
                 if self.additional_bank_indicies:
-                    slider.additional_assigned_cc_numbers = self.get_additional_cc_numbers(idx)
+                    slider.additional_assigned_ccs = self.get_additional_cc_numbers(idx)
                 else:
-                    slider.additional_assigned_cc_numbers = []
+                    slider.additional_assigned_ccs = []
 
             # Step 3: Reset pickup mode tracking to prevent unwanted CC jumps
-            last_cc_sent = midi_manager.get_last_cc_value_sent(slider.current_assigned_cc_number)
+            cc_number = slider.current_assigned_cc["cc"]
+            channel = slider.current_assigned_cc["channel"]
+            last_cc_sent = midi_manager.get_last_cc_value_sent(cc_number, channel)
             slider.crossing_cc_value = last_cc_sent
             slider.has_crossed_last_cc_value = False
             slider.cc_value_changed = False
@@ -308,7 +317,7 @@ class MidiController:
 
         # Default global CC assignments
         for idx, slider in enumerate(self.sliders):
-            slider.current_assigned_cc_number = self.global_cc_bank[idx]
+            slider.current_assigned_cc = self.global_cc_bank[idx]
 
     def get_current_cc_bank(self):
         """

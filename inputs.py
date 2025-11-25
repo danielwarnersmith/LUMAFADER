@@ -22,8 +22,8 @@ class MidiSlider:
         self.last_cc_value = -1
         self.cc_value_changed = False
         self.index = slider_index
-        self.current_assigned_cc_number = -1
-        self.additional_assigned_cc_numbers = []
+        self.current_assigned_cc = {"cc": -1, "channel": 1}  # Dict with cc and channel
+        self.additional_assigned_ccs = []  # List of dicts with cc and channel
         self.crossing_cc_value = -1        # Set this whenever bank changes (last CC value sent).
         self.has_crossed_last_cc_value = False
 

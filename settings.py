@@ -8,30 +8,35 @@ class Settings:
     """
     
     # Default CC bank settings
-    DEFAULT_GLOBAL_CC_BANK = [0, 1, 2, 3]
+    DEFAULT_GLOBAL_CC_BANK = [
+        {"cc": 0, "channel": 1},
+        {"cc": 1, "channel": 1},
+        {"cc": 2, "channel": 1},
+        {"cc": 3, "channel": 1}
+    ]
     DEFAULT_CC_BANKS_1 = [
-        [4, 5, 6, 7],
-        [8, 9, 10, 11],
-        [12, 13, 14, 15],
-        [16, 17, 18, 19]
+        [{"cc": 4, "channel": 1}, {"cc": 5, "channel": 1}, {"cc": 6, "channel": 1}, {"cc": 7, "channel": 1}],
+        [{"cc": 8, "channel": 1}, {"cc": 9, "channel": 1}, {"cc": 10, "channel": 1}, {"cc": 11, "channel": 1}],
+        [{"cc": 12, "channel": 1}, {"cc": 13, "channel": 1}, {"cc": 14, "channel": 1}, {"cc": 15, "channel": 1}],
+        [{"cc": 16, "channel": 1}, {"cc": 17, "channel": 1}, {"cc": 18, "channel": 1}, {"cc": 19, "channel": 1}]
     ]
     DEFAULT_CC_BANKS_2 = [
-        [20, 21, 22, 23],
-        [24, 25, 26, 27],
-        [28, 29, 30, 31],
-        [32, 33, 34, 35]
+        [{"cc": 20, "channel": 1}, {"cc": 21, "channel": 1}, {"cc": 22, "channel": 1}, {"cc": 23, "channel": 1}],
+        [{"cc": 24, "channel": 1}, {"cc": 25, "channel": 1}, {"cc": 26, "channel": 1}, {"cc": 27, "channel": 1}],
+        [{"cc": 28, "channel": 1}, {"cc": 29, "channel": 1}, {"cc": 30, "channel": 1}, {"cc": 31, "channel": 1}],
+        [{"cc": 32, "channel": 1}, {"cc": 33, "channel": 1}, {"cc": 34, "channel": 1}, {"cc": 35, "channel": 1}]
     ]
     DEFAULT_CC_BANKS_3 = [
-        [36, 37, 38, 39],
-        [40, 41, 42, 43],
-        [44, 45, 46, 47],
-        [48, 49, 50, 51]
+        [{"cc": 36, "channel": 1}, {"cc": 37, "channel": 1}, {"cc": 38, "channel": 1}, {"cc": 39, "channel": 1}],
+        [{"cc": 40, "channel": 1}, {"cc": 41, "channel": 1}, {"cc": 42, "channel": 1}, {"cc": 43, "channel": 1}],
+        [{"cc": 44, "channel": 1}, {"cc": 45, "channel": 1}, {"cc": 46, "channel": 1}, {"cc": 47, "channel": 1}],
+        [{"cc": 48, "channel": 1}, {"cc": 49, "channel": 1}, {"cc": 50, "channel": 1}, {"cc": 51, "channel": 1}]
     ]
     DEFAULT_CC_BANKS_4 = [
-        [52, 53, 54, 55],
-        [56, 57, 58, 59],
-        [60, 61, 62, 63],
-        [64, 65, 66, 67]
+        [{"cc": 52, "channel": 1}, {"cc": 53, "channel": 1}, {"cc": 54, "channel": 1}, {"cc": 55, "channel": 1}],
+        [{"cc": 56, "channel": 1}, {"cc": 57, "channel": 1}, {"cc": 58, "channel": 1}, {"cc": 59, "channel": 1}],
+        [{"cc": 60, "channel": 1}, {"cc": 61, "channel": 1}, {"cc": 62, "channel": 1}, {"cc": 63, "channel": 1}],
+        [{"cc": 64, "channel": 1}, {"cc": 65, "channel": 1}, {"cc": 66, "channel": 1}, {"cc": 67, "channel": 1}]
     ]
     
     def __init__(self, settings_path="settings.json"):
@@ -101,22 +106,37 @@ class Settings:
     
     def _validate_cc_list(self, cc_list, expected_length):
         """
-        Validate a list of CC values.
+        Validate a list of CC/channel objects.
         
         Args:
-            cc_list: The list to validate
+            cc_list: The list to validate (list of dicts with 'cc' and 'channel')
             expected_length: Expected length of the list
             
         Returns:
             bool: True if valid, False otherwise
         """
         if not isinstance(cc_list, list) or len(cc_list) != expected_length:
-            print(f"CC list must be a list of {expected_length} integers")
+            print(f"CC list must be a list of {expected_length} objects")
             return False
             
-        for cc in cc_list:
-            if not isinstance(cc, int) or cc < 0 or cc > 127:
-                print(f"Invalid CC value: {cc}. Must be an integer between 0-127")
+        for item in cc_list:
+            if not isinstance(item, dict):
+                print(f"Invalid CC item type: {type(item)}. Must be a dict with 'cc' and 'channel' keys")
+                return False
+            
+            if 'cc' not in item or 'channel' not in item:
+                print(f"CC item must have 'cc' and 'channel' keys: {item}")
+                return False
+            
+            cc_value = item['cc']
+            channel_value = item['channel']
+            
+            if not isinstance(cc_value, int) or cc_value < 0 or cc_value > 127:
+                print(f"Invalid CC value: {cc_value}. Must be an integer between 0-127")
+                return False
+            
+            if not isinstance(channel_value, int) or channel_value < 1 or channel_value > 16:
+                print(f"Invalid channel value: {channel_value}. Must be an integer between 1-16")
                 return False
                 
         return True
