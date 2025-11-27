@@ -27,6 +27,7 @@ Thumbs.db
 .fseventsd
 .Spotlight-V100
 .TemporaryItems
+boot_out.txt
 
 # Project specific
 settings.json.new
