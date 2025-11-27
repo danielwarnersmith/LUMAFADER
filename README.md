@@ -39,10 +39,10 @@ LUMAFADER/
 
 To deploy to your LumaFader 68:
 
-1. Connect the device via USB (it will mount as `CIRCUITPY` or similar)
+1. Connect the device via USB (it will mount as `LUMAFADER`)
 2. Copy all contents of the `src/` directory to the root of the device:
    ```bash
-   cp -r src/* /Volumes/CIRCUITPY/
+   cp -r src/* /Volumes/LUMAFADER/
    ```
 3. Safely eject and the device will reboot with the new code
 
