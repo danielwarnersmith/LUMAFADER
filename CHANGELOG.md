@@ -1,5 +1,11 @@
 # LUMAFADER Changelog
 
+## About This Fork
+
+This is a fork of the [LumaFader 68](https://github.com/derrickthomin/Midi-Slider-Cherry) project by [djbajablast](https://github.com/derrickthomin). The original project is a compact MIDI controller featuring four long-throw faders, capable of controlling parameters in your DAW or synthesizer.
+
+Original project: https://github.com/derrickthomin/Midi-Slider-Cherry
+
 ## Version 2.0 - Per-CC MIDI Channels (November 2025)
 
 ### Overview
@@ -38,14 +44,6 @@ Added support for per-CC MIDI channel configuration, enabling control of multipl
 **Tools:**
 - `migrate_settings.py` - Migration script for settings format
 
-### Bug Fixes
-
-**Critical: JSON Comments Bug (2025-11-26)**
-- **Issue**: All CCs sending on channel 1 despite correct configuration
-- **Cause**: JavaScript-style comments in `settings.json` broke JSON parsing
-- **Fix**: Removed all comments from `settings.json`
-- **Commit**: f125cc9
-
 ### Use Cases Enabled
 
 1. **Multi-timbral Synths**: Different sliders control different sounds on different channels
@@ -80,14 +78,6 @@ Added support for per-CC MIDI channel configuration, enabling control of multipl
 
 1. Use `migrate_settings.py` to convert old settings
 2. Or manually update `settings.json` to new format
-3. Remember: **No comments allowed in JSON files**
-
-### Validation
-
-Test JSON validity:
-```bash
-python3 -c "import json; json.load(open('settings.json'))"
-```
 
 ### Testing Status
 

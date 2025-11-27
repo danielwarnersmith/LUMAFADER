@@ -1,5 +1,11 @@
 # LUMAFADER MIDI Controller - Project Context
 
+## About This Fork
+
+This is a fork of the [LumaFader 68](https://github.com/derrickthomin/Midi-Slider-Cherry) project by [djbajablast](https://github.com/derrickthomin).
+
+Original project: https://github.com/derrickthomin/Midi-Slider-Cherry
+
 ## Project Overview
 
 This is a CircuitPython-based MIDI controller with 4 sliders and 4 buttons, supporting multiple bank groups for extensive CC mapping. The controller sends MIDI messages over both USB and TRS MIDI connections.

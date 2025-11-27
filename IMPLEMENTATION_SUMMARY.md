@@ -1,8 +1,14 @@
 # Per-CC MIDI Channels Implementation Summary
 
+## About This Fork
+
+This is a fork of the [LumaFader 68](https://github.com/derrickthomin/Midi-Slider-Cherry) project by [djbajablast](https://github.com/derrickthomin).
+
+Original project: https://github.com/derrickthomin/Midi-Slider-Cherry
+
 ## Status: ✅ COMPLETE AND TESTED
 
-All code changes have been implemented, tested on hardware, and verified working. A critical bug was discovered during testing and resolved.
+All code changes have been implemented, tested on hardware, and verified working.
 
 ## Overview: Original vs New Implementation
 
@@ -139,19 +145,6 @@ All local backup files have been removed as the implementation is complete and t
 
 The implementation has been deployed and tested successfully on the microcontroller.
 
-### Critical Bug Discovered and Fixed
-
-**Issue**: After deployment, MIDI monitor showed all CCs sending on channel 1, regardless of configuration.
-
-**Root Cause**: The `settings.json` file contained JavaScript-style comments (`//`) which Python's `json.load()` cannot parse. This caused a silent parsing failure, triggering fallback to hardcoded defaults in `settings.py` where all channels were set to 1.
-
-**Resolution**: Removed all JavaScript-style comments from `settings.json`. JSON does not support comments, so the file must contain only valid JSON syntax.
-
-**Files Modified**: 
-- `settings.json` - Removed all `// comment` syntax (commit f125cc9)
-
-**Lesson Learned**: JSON files must be strictly valid JSON without comments. Python's json module will silently fail and use defaults if parsing fails.
-
 ### Testing Checklist
 
 - ✅ Global bank sends correct CC numbers and channels (3, 4, 5, 6)
@@ -269,7 +262,6 @@ The feature is ready for production use. To finalize:
 ✅ Comprehensive documentation created
 ✅ Migration script tested and working
 ✅ Hardware testing complete
-✅ Critical bug identified and fixed
 ✅ MIDI channels verified working on hardware
 ✅ Repository cleaned of backup files
 ✅ Ready for production use
@@ -281,15 +273,11 @@ Testing completed: November 26, 2025
 Branch: feature/per-cc-midi-channels
 Status: Production ready
 
+Original project by djbajablast: https://github.com/derrickthomin/Midi-Slider-Cherry
+
 ---
 
 ## Important Notes for Future Changes
-
-**JSON Settings File**:
-- ⚠️ **DO NOT** use comments in `settings.json` - JSON does not support them
-- Python's `json.load()` will fail silently and use defaults if JSON is invalid
-- Always validate JSON syntax after editing settings.json
-- Test with: `python3 -c "import json; json.load(open('settings.json'))"`
 
 **Channel Configuration**:
 - Channels in settings.json: 1-16 (user-facing)
