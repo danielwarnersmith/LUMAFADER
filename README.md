@@ -66,7 +66,6 @@ Each CC assignment now includes a channel:
             {"cc": 3, "channel": 3},
             {"cc": 4, "channel": 4}
         ],
-        ...
     ]
 }
 ```
