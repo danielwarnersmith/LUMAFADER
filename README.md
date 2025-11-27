@@ -14,6 +14,40 @@ Available for purchase here: [LUMAFADER 68 MIDI Controller on Etsy](https://www.
 - Multi-device and multi-track support via different channels
 - Full compatibility with the original LumaFader 68 hardware
 
+## Project Structure
+
+```
+LUMAFADER/
+├── src/                    # All files to copy to microcontroller
+│   ├── boot.py            # Boot configuration
+│   ├── code.py            # Main entry point
+│   ├── controller.py      # Main controller logic
+│   ├── inputs.py          # Hardware input classes
+│   ├── midi.py            # MIDI message handling
+│   ├── lights.py          # LED/NeoPixel feedback
+│   ├── settings.py        # Settings loader
+│   ├── settings.json      # Configuration file (edit this!)
+│   ├── constants.py       # Configuration constants
+│   ├── debug.py           # Debugging utilities
+│   └── lib/               # CircuitPython libraries
+├── README.md              # This file
+├── IMPLEMENTATION_SUMMARY.md  # Technical details
+└── migrate_settings.py    # Settings migration tool
+```
+
+## Deployment
+
+To deploy to your LumaFader 68:
+
+1. Connect the device via USB (it will mount as `CIRCUITPY` or similar)
+2. Copy all contents of the `src/` directory to the root of the device:
+   ```bash
+   cp -r src/* /Volumes/CIRCUITPY/
+   ```
+3. Safely eject and the device will reboot with the new code
+
+## Configuration
+
 ### Settings Format
 Each CC assignment now includes a channel:
 
@@ -37,11 +71,10 @@ Each CC assignment now includes a channel:
 }
 ```
 
+Edit `src/settings.json` to configure CC numbers and MIDI channels for your setup.
+
 ## Documentation
-- **[CHANGELOG.md](CHANGELOG.md)** - Version history and changes
-- **[IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md)** - Detailed implementation notes
-- **[DEPLOYMENT_INSTRUCTIONS.md](DEPLOYMENT_INSTRUCTIONS.md)** - Deployment guide
-- **[PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)** - Architecture documentation
+- **[IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md)** - Detailed implementation notes and testing status
 
 ## License
 See original project for license information.
